@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="Player web TIVEXA para listas M3U pessoais.">
+  <title>Player IPTV | TIVEXA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body class="player-page">
+  <header class="site-header solid" id="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="TIVEXA - início"><img src="assets/logo.png" alt="TIVEXA"></a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav"><a href="index.html">Início</a><a class="active" href="player.html">Assistir IPTV</a><a href="downloads.html">Aplicativos</a></nav>
+      <a class="btn btn-small btn-primary nav-cta" href="#configurar">Carregar lista</a>
+    </div>
+  </header>
+
+  <main class="player-shell container">
+    <section class="player-intro">
+      <span class="eyebrow"><span class="pulse"></span> TIVEXA WEB PLAYER</span>
+      <h1>Sua programação,<br><span>em um só lugar.</span></h1>
+      <p>Carregue sua própria lista M3U e assista aos conteúdos compatíveis diretamente no navegador.</p>
+    </section>
+
+    <section class="playlist-panel" id="configurar">
+      <div class="panel-heading"><div><span class="eyebrow">CONFIGURAÇÃO</span><h2>Adicionar sua lista</h2></div><span class="secure-label">◈ Lista individual</span></div>
+      <div class="source-tabs" role="tablist" aria-label="Origem da lista">
+        <button class="source-tab active" data-tab="url" type="button">Link M3U</button>
+        <button class="source-tab" data-tab="file" type="button">Arquivo M3U</button>
+      </div>
+      <div class="source-pane active" id="pane-url">
+        <label for="playlistUrl">Endereço da sua lista M3U</label>
+        <div class="input-row"><input id="playlistUrl" type="url" placeholder="https://exemplo.com/lista.m3u" autocomplete="url"><button class="btn btn-primary" id="loadUrl" type="button">Carregar lista</button></div>
+      </div>
+      <div class="source-pane" id="pane-file">
+        <label for="playlistFile">Selecione um arquivo .m3u ou .m3u8</label>
+        <div class="input-row"><input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"><button class="btn btn-primary" id="loadFile" type="button">Abrir arquivo</button></div>
+      </div>
+      <p class="privacy-note">Sua lista é processada neste navegador. Não envie suas credenciais a terceiros. O carregamento por link depende de o servidor da lista permitir acesso pelo navegador (CORS).</p>
+      <div class="status-line" id="status" role="status" aria-live="polite">Aguardando uma lista M3U.</div>
+    </section>
+
+    <section class="watch-layout">
+      <div class="video-column">
+        <div class="video-frame">
+          <video id="video" controls playsinline preload="metadata"></video>
+          <div class="video-placeholder" id="videoPlaceholder"><div class="placeholder-play">▶</div><b>Escolha um canal para começar</b><span>O player reproduz formatos compatíveis com seu navegador.</span></div>
+        </div>
+        <div class="now-playing"><div><span class="eyebrow">REPRODUZINDO</span><h2 id="nowTitle">Nenhum canal selecionado</h2></div><button class="btn btn-ghost" id="clearList" type="button">Limpar lista</button></div>
+      </div>
+      <aside class="channel-panel">
+        <div class="channel-heading"><div><span class="eyebrow">SUA PROGRAMAÇÃO</span><h2>Canais</h2></div><span class="channel-count" id="channelCount">0</span></div>
+        <input class="channel-search" id="channelSearch" type="search" placeholder="Pesquisar canal..." aria-label="Pesquisar canal">
+        <div class="category-row"><label for="categoryFilter">Categoria</label><select id="categoryFilter"><option value="all">Todas</option></select></div>
+        <div class="channel-list" id="channelList"><div class="empty-list">Carregue uma lista M3U para visualizar seus canais.</div></div>
+      </aside>
+    </section>
+    <p class="compat-note">Compatibilidade: transmissões HLS (.m3u8) funcionam nos navegadores compatíveis. Alguns formatos, codecs ou servidores podem não funcionar diretamente no navegador. Este player não hospeda, fornece nem retransmite canais.</p>
+  </main>
+
+  <footer class="footer player-footer"><div class="container footer-bottom"><span>© 2026 TIVEXA. Todos os direitos reservados.</span><a href="index.html">Voltar ao site ↑</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <script src="script.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
